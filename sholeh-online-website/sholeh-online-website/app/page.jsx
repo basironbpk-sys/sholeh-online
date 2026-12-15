@@ -1,7 +1,7 @@
 import { ArrowRight, MessageCircle, Laptop, Monitor, Server, Headphones, ShieldCheck, Truck, BadgeCheck, Sparkles } from "lucide-react";
 
 const waNumber = "6281234567890"; // GANTI dengan nomor WhatsApp toko
-const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent("Halo Sholeh Online, saya ingin bertanya tentang produk.")}`;
+const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent("Halo Pernak Pernik Gadget, saya ingin bertanya tentang produk.")}`;
 
 const categories = [
   { name: "Laptop", desc: "Beragam kebutuhan & merek", icon: Laptop },
@@ -21,7 +21,8 @@ export default function Home() {
     <main>
       <div className="topbar"><div className="container" style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}><span>JUAL LAPTOP · PC · SERVER</span><span>Original 100% · Bergaransi · Terpercaya</span></div></div>
       <header className="container nav">
-        <a className="brand" href="#"><span className="brand-mark">S</span><span>SHOLEH<span style={{color:"#2459d3"}}> ONLINE</span></span></a>
+        <a className="brand" href="#"><span className="brand-mark">P</span>
+          <span>PERNAK PERNIK<span style={{color:"#2459d3"}}> GADGET</span></span></a>
         <nav className="navlinks"><a href="#kategori">Kategori</a><a href="#produk">Produk</a><a href="#tentang">Tentang Kami</a><a href="#kontak">Kontak</a></nav>
         <a className="btn btn-primary" href={waLink} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Hubungi Kami</a>
       </header>
@@ -44,7 +45,7 @@ export default function Home() {
       </section>
 
       <section className="container section" id="produk" style={{paddingTop:8}}>
-        <div className="section-head"><div><span className="eyebrow">KATALOG PILIHAN</span><h2 style={{marginTop:14}}>Produk unggulan</h2><p>Beberapa kategori produk yang tersedia di Sholeh Online.</p></div><a className="btn btn-light" href={waLink} target="_blank" rel="noreferrer">Tanya ketersediaan <ArrowRight size={15}/></a></div>
+        <div className="section-head"><div><span className="eyebrow">KATALOG PILIHAN</span><h2 style={{marginTop:14}}>Produk unggulan</h2><p>Beberapa kategori produk yang tersedia di Pernak Pernik Gadget.</p></div><a className="btn btn-light" href={waLink} target="_blank" rel="noreferrer">Tanya ketersediaan <ArrowRight size={15}/></a></div>
         <div className="products">{products.map((p)=><article className="product" key={p.name}><div className="product-image"><span className="product-tag">{p.tag}</span><img src={p.image} alt={p.name}/></div><div className="product-info"><h3>{p.name}</h3><p>{p.desc}</p><div className="product-bottom"><span className="product-price">{p.price}</span><a href={`${waLink}&item=${encodeURIComponent(p.name)}`} target="_blank" rel="noreferrer">Tanyakan <ArrowRight size={13}/></a></div></div></article>)}</div>
       </section>
 
@@ -58,10 +59,10 @@ export default function Home() {
       </section>
 
       <section className="container section" id="kontak">
-        <div className="cta"><h2>Butuh rekomendasi perangkat?</h2><p>Ceritakan kebutuhan Anda. Tim Sholeh Online siap membantu memilih laptop, PC, atau server yang tepat.</p><a className="btn btn-primary" href={waLink} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Chat WhatsApp Sekarang</a></div>
+        <div className="cta"><h2>Butuh rekomendasi perangkat?</h2><p>Ceritakan kebutuhan Anda. Tim Pernak Pernik Gadget siap membantu memilih laptop, PC, atau server yang tepat.</p><a className="btn btn-primary" href={waLink} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Chat WhatsApp Sekarang</a></div>
       </section>
 
-      <footer><div className="container footer-inner"><span>© {new Date().getFullYear()} Sholeh Online. All rights reserved.</span><span>Jual Laptop · PC · Server · Aksesoris</span></div></footer>
+      <footer><div className="container footer-inner"><span>© {new Date().getFullYear()} Pernak Pernik Gadget. All rights reserved.</span><span>Jual Laptop · PC · Server · Aksesoris</span></div></footer>
     </main>
   );
 }
