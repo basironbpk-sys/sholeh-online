@@ -1,6 +1,6 @@
 import { ArrowRight, MessageCircle, Laptop, Monitor, Server, Headphones, ShieldCheck, Truck, BadgeCheck, Sparkles } from "lucide-react";
 
-const waNumber = "6281234567890"; // GANTI dengan nomor WhatsApp toko
+const waNumber = "6281803125323"; // GANTI dengan nomor WhatsApp toko
 const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent("Halo Pernak Pernik Gadget, saya ingin bertanya tentang produk.")}`;
 
 const categories = [
