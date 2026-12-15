@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "next start"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -17,8 +16,6 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.8",
-    "tailwindcss": "^4.1.8",
-    "eslint": "10.17.0",
-    "eslint-config-next": "16.5.1"
+    "tailwindcss": "^4.1.8"
   }
 }
