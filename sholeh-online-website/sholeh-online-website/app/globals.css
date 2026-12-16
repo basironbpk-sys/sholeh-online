@@ -796,3 +796,91 @@ a {
     opacity: .25;
   }
 }
+
+/* GLOBAL PURPLE ABSTRACT WAVE BACKGROUND */
+
+.site {
+  position: relative;
+  isolation: isolate;
+  background: #fdfcff !important;
+}
+
+/* Lapisan warna gelombang */
+.site::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 85% 230px at 0% 16%,
+      #d7c5ffb8 0%,
+      #e8ddff80 42%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 90% 260px at 100% 36%,
+      #cbdcffb8 0%,
+      #e1d5ff80 42%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 85% 250px at 0% 60%,
+      #d4c0ff9c 0%,
+      #e9dfff70 42%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 90% 260px at 100% 82%,
+      #c9d9ffad 0%,
+      #e4d9ff70 42%,
+      transparent 78%
+    );
+}
+
+/* Garis lengkung transparan seperti gelombang kaca */
+.site::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .8;
+  background:
+    radial-gradient(
+      ellipse 95% 240px at 10% 18%,
+      transparent 61%,
+      #ffffffb8 62%,
+      transparent 64%,
+      #b99ae84d 66%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 95% 250px at 95% 42%,
+      transparent 61%,
+      #ffffffb8 62%,
+      transparent 64%,
+      #b99ae84d 66%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 95% 250px at 5% 68%,
+      transparent 61%,
+      #ffffffb8 62%,
+      transparent 64%,
+      #b99ae84d 66%,
+      transparent 68%
+    );
+}
+
+/* Pastikan seluruh konten berada di atas gelombang */
+.site > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero transparan agar gelombang menyatu */
+.hero {
+  background: transparent !important;
+}
