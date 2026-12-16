@@ -20,7 +20,7 @@ html {
 
 body {
   margin: 0;
-  background: #fbfaff;
+  background: #ffffff;
   color: var(--ink);
   font-family: 'Plus Jakarta Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -36,70 +36,105 @@ a {
   margin-inline: auto;
 }
 
+/* =====================================
+   GLOBAL BACKGROUND - WHITE PURPLE WAVE
+===================================== */
+
 .site {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 4% 12%, #e9e0ff 0, transparent 28%),
-    radial-gradient(ellipse at 96% 27%, #e7dcff 0, transparent 30%),
-    radial-gradient(ellipse at 8% 55%, #e5efff 0, transparent 28%),
-    radial-gradient(ellipse at 95% 77%, #eee2ff 0, transparent 32%),
-    radial-gradient(ellipse at 45% 96%, #e9e3ff 0, transparent 35%),
-    #fcfbff;
+  background: #ffffff;
 }
 
-/* GELombang ABSTRAK SELURUH WEBSITE */
-
+/* Lapisan warna gelombang */
 .site::before {
   content: "";
   position: absolute;
-  z-index: -1;
-  pointer-events: none;
   inset: 0;
-  opacity: .75;
+  z-index: 0;
+  pointer-events: none;
   background:
-    radial-gradient(ellipse 65% 13% at 100% 17%,
-      #c9a9fa65 0%, #d9c8ff35 40%, transparent 75%),
-    radial-gradient(ellipse 75% 12% at 0% 36%,
-      #c8d9ff70 0%, #e1d8ff40 45%, transparent 75%),
-    radial-gradient(ellipse 65% 14% at 100% 57%,
-      #c9a8f45c 0%, #e2d5ff35 45%, transparent 75%),
-    radial-gradient(ellipse 75% 13% at 0% 79%,
-      #c6d8ff55 0%, #e3d8ff35 45%, transparent 75%);
+    radial-gradient(
+      ellipse 90% 280px at -5% 13%,
+      #d8c8ff 0%,
+      #eee8ff 42%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 95% 300px at 105% 34%,
+      #d5e3ff 0%,
+      #eeeaff 43%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 90% 280px at -5% 59%,
+      #dfd0ff 0%,
+      #f0eaff 43%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 95% 300px at 105% 82%,
+      #d5e3ff 0%,
+      #eeeaff 43%,
+      transparent 76%
+    );
 }
 
+/* Garis lengkung transparan seperti gelombang kaca */
 .site::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
-  top: 0;
-  left: -15%;
-  width: 130%;
-  height: 100%;
-  opacity: .42;
+  opacity: .8;
   background:
-    radial-gradient(ellipse at 50% 20%,
-      transparent 35%, #ffffff90 35.2%,
-      transparent 36%, transparent 39%,
-      #bba0ed40 39.2%, transparent 40%),
-    radial-gradient(ellipse at 50% 49%,
-      transparent 36%, #ffffff90 36.2%,
-      transparent 37%, transparent 40%,
-      #bba0ed35 40.2%, transparent 41%),
-    radial-gradient(ellipse at 50% 78%,
-      transparent 36%, #ffffff90 36.2%,
-      transparent 37%, transparent 40%,
-      #bba0ed35 40.2%, transparent 41%);
+    radial-gradient(
+      ellipse 110% 300px at 0% 17%,
+      transparent 64%,
+      #ffffff 65%,
+      transparent 66%,
+      #b99ae855 68%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 110% 320px at 100% 42%,
+      transparent 64%,
+      #ffffff 65%,
+      transparent 66%,
+      #a9c5ff66 68%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 110% 300px at 0% 69%,
+      transparent 64%,
+      #ffffff 65%,
+      transparent 66%,
+      #b99ae855 68%,
+      transparent 70%
+    );
 }
 
-/* HEADER */
+/* Semua konten berada di atas dekorasi gelombang */
+.site > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =====================================
+   HEADER
+===================================== */
 
 .header {
   position: relative;
   z-index: 10;
-  background: linear-gradient(110deg, #ffffffed, #f7f3ffdc, #ffffffed);
+  background: linear-gradient(
+    110deg,
+    #ffffffed,
+    #f7f3ffdc,
+    #ffffffed
+  );
   backdrop-filter: blur(18px);
   border-bottom: 1px solid #e9e0f780;
 }
@@ -195,7 +230,9 @@ a {
   transform: translateY(-2px);
 }
 
-/* NAVIGATION */
+/* =====================================
+   NAVIGATION
+===================================== */
 
 .navigation {
   border-top: 1px solid #f0ebf7;
@@ -224,7 +261,9 @@ a {
   color: var(--purple);
 }
 
-/* HERO */
+/* =====================================
+   HERO
+===================================== */
 
 .hero {
   height: 395px;
@@ -233,11 +272,7 @@ a {
   align-items: center;
   overflow: hidden;
   border-radius: 0 0 35px 35px;
-  background:
-    radial-gradient(ellipse at 90% 48%, #b895f5c9 0, transparent 39%),
-    radial-gradient(ellipse at 70% 0%, #e0d2ff 0, transparent 48%),
-    radial-gradient(ellipse at 5% 100%, #dceaff 0, transparent 48%),
-    linear-gradient(115deg, #faf9ff, #f0eaff 55%, #e5dcff);
+  background: transparent !important;
 }
 
 .hero::before {
@@ -352,7 +387,9 @@ a {
   filter: drop-shadow(0 15px 13px #29203b30);
 }
 
-/* CATEGORY CARDS */
+/* =====================================
+   CATEGORY CARDS
+===================================== */
 
 .categories {
   position: relative;
@@ -406,7 +443,9 @@ a {
   text-align: center;
 }
 
-/* BENEFITS */
+/* =====================================
+   BENEFITS
+===================================== */
 
 .benefits {
   position: relative;
@@ -416,7 +455,12 @@ a {
   align-items: center;
   margin-top: 22px;
   margin-bottom: 23px;
-  background: linear-gradient(110deg, #ffffffd9, #f1eaffc9, #ffffffd9);
+  background: linear-gradient(
+    110deg,
+    #ffffffd9,
+    #f1eaffc9,
+    #ffffffd9
+  );
   border: 1px solid #e8def8;
   border-radius: 14px;
   padding: 13px 20px;
@@ -464,7 +508,9 @@ a {
   margin-top: 3px;
 }
 
-/* BOTTOM BANNER */
+/* =====================================
+   BOTTOM BANNER
+===================================== */
 
 .bottom-banner {
   min-height: 135px;
@@ -567,7 +613,9 @@ a {
   color: white;
 }
 
-/* FOOTER */
+/* =====================================
+   FOOTER
+===================================== */
 
 .footer {
   position: relative;
@@ -575,12 +623,19 @@ a {
   text-align: center;
   margin-top: 25px;
   padding: 22px;
-  background: linear-gradient(100deg, #32205c, #50308c, #32205c);
+  background: linear-gradient(
+    100deg,
+    #32205c,
+    #50308c,
+    #32205c
+  );
   color: #eee5ff;
   font-size: 10px;
 }
 
-/* TABLET */
+/* =====================================
+   TABLET
+===================================== */
 
 @media (max-width: 900px) {
   .header-main {
@@ -608,7 +663,9 @@ a {
   }
 }
 
-/* MOBILE */
+/* =====================================
+   MOBILE
+===================================== */
 
 @media (max-width: 650px) {
   .container {
@@ -793,94 +850,6 @@ a {
   }
 
   .site::after {
-    opacity: .25;
+    opacity: .55;
   }
-}
-
-/* GLOBAL PURPLE ABSTRACT WAVE BACKGROUND */
-
-.site {
-  position: relative;
-  isolation: isolate;
-  background: #fdfcff !important;
-}
-
-/* Lapisan warna gelombang */
-.site::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 85% 230px at 0% 16%,
-      #d7c5ffb8 0%,
-      #e8ddff80 42%,
-      transparent 78%
-    ),
-    radial-gradient(
-      ellipse 90% 260px at 100% 36%,
-      #cbdcffb8 0%,
-      #e1d5ff80 42%,
-      transparent 78%
-    ),
-    radial-gradient(
-      ellipse 85% 250px at 0% 60%,
-      #d4c0ff9c 0%,
-      #e9dfff70 42%,
-      transparent 78%
-    ),
-    radial-gradient(
-      ellipse 90% 260px at 100% 82%,
-      #c9d9ffad 0%,
-      #e4d9ff70 42%,
-      transparent 78%
-    );
-}
-
-/* Garis lengkung transparan seperti gelombang kaca */
-.site::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: .8;
-  background:
-    radial-gradient(
-      ellipse 95% 240px at 10% 18%,
-      transparent 61%,
-      #ffffffb8 62%,
-      transparent 64%,
-      #b99ae84d 66%,
-      transparent 68%
-    ),
-    radial-gradient(
-      ellipse 95% 250px at 95% 42%,
-      transparent 61%,
-      #ffffffb8 62%,
-      transparent 64%,
-      #b99ae84d 66%,
-      transparent 68%
-    ),
-    radial-gradient(
-      ellipse 95% 250px at 5% 68%,
-      transparent 61%,
-      #ffffffb8 62%,
-      transparent 64%,
-      #b99ae84d 66%,
-      transparent 68%
-    );
-}
-
-/* Pastikan seluruh konten berada di atas gelombang */
-.site > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Hero transparan agar gelombang menyatu */
-.hero {
-  background: transparent !important;
 }
