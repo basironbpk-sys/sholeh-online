@@ -28,7 +28,7 @@ const categories = [
 ];
 
 const benefits = [
-  { icon: ShieldCheck, title: "Garansi", detail: "1 Tahun" },
+  { icon: ShieldCheck, title: "Produk", detail: "Bergaransi" },
   { icon: Truck, title: "Pengiriman", detail: "Cepat & Aman" },
   { icon: BadgeCheck, title: "Produk", detail: "Original" },
   { icon: Headphones, title: "Support", detail: "Profesional" }
