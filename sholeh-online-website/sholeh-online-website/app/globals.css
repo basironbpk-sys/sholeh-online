@@ -24,11 +24,38 @@ html {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
   margin: 0;
   background: #ffffff;
   color: var(--ink);
   font-family: 'Plus Jakarta Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* =====================================
+   GLOBAL LIQUID GLASS BACKGROUND
+   File: public/liquid-glass-bg.webp
+===================================== */
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-color: #ffffff;
+  background-image: url('/liquid-glass-bg.webp');
+  background-repeat: repeat-y;
+  background-position: center top;
+  background-size: 100% auto;
+}
+
+/* Pastikan gambar tidak tertutup background putih halaman */
+body > * {
+  position: relative;
 }
 
 a {
@@ -42,40 +69,19 @@ a {
 }
 
 /* =====================================
-   GLOBAL BACKGROUND - LIQUID GLASS IMAGE
-   Menggunakan gambar asli dari public/product
+   SITE WRAPPER
 ===================================== */
 
 .site {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  background: #ffffff;
+  background: transparent;
 }
 
-/* Gambar kaca asli menjadi aksen di belakang seluruh halaman */
-.site::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: url('/product/liquid-glass-bg.webp');
-  background-repeat: repeat-y;
-  background-position: center 115px;
-  background-size: 100% auto;
-  opacity: .82;
-}
-
-/* Tidak memakai gelombang gradient tambahan */
+/* Nonaktifkan background CSS lama */
+.site::before,
 .site::after {
   content: none;
-}
-
-/* Konten website tetap berada di atas gambar */
-.site > * {
-  position: relative;
-  z-index: 1;
 }
 
 /* =====================================
@@ -85,7 +91,7 @@ a {
 .header {
   position: relative;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.76);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid #eeeaf5;
@@ -188,7 +194,7 @@ a {
 
 .navigation {
   border-top: 1px solid #f0edf5;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.72);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -229,7 +235,7 @@ a {
   background: transparent;
 }
 
-/* Aksen kaca menggunakan gambar background utama */
+/* Matikan aksen gradient lama */
 .hero::before,
 .hero::after,
 .hero-bg-shape {
@@ -320,7 +326,7 @@ a {
 
 .category-card {
   height: 155px;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.88);
   border: 1px solid #e9e5f0;
   border-radius: 15px;
   display: flex;
@@ -371,7 +377,7 @@ a {
   align-items: center;
   margin-top: 22px;
   margin-bottom: 23px;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.86);
   border: 1px solid #e8e5ef;
   border-radius: 14px;
   padding: 13px 20px;
@@ -578,10 +584,9 @@ a {
 ===================================== */
 
 @media (max-width: 650px) {
-  .site::before {
-    background-position: center 100px;
+  body::before {
+    background-position: center top;
     background-size: 100% auto;
-    opacity: .76;
   }
 
   .container {
